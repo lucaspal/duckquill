@@ -1,16 +1,16 @@
-{%- if page.extra.comments.host -%}
-	{%- set host = page.extra.comments.host -%}
+{%- if page.extra.comments?.host -%}
+	{%- set host = page.extra.comments?.host -%}
 {%- else -%}
-	{%- set host = config.extra.comments.host -%}
+	{%- set host = config.extra?.comments?.host -%}
 {%- endif -%}
 
-{%- if page.extra.comments.user -%}
-	{%- set user = page.extra.comments.user -%}
+{%- if page.extra.comments?.user -%}
+	{%- set user = page.extra.comments?.user -%}
 {%- else %}
-	{%- set user = config.extra.comments.user -%}
+	{%- set user = config.extra?.comments?.user -%}
 {%- endif -%}
 
-{%- set id = page.extra.comments.id -%}
+{%- set id = page.extra.comments?.id -%}
 
 {%- set date_locale = <translate key="date_locale" default="en-US" language_strings /> | replace(from="_", to="-") -%}
 
@@ -36,7 +36,7 @@
 {%- endif %}
 
 <section id="comments">
-	{%- if config.extra.comments.show_qr -%}
+	{%- if config.extra.comments?.show_qr -%}
 		<img
 			id="qrcode"
 			class="pixels no-hover"

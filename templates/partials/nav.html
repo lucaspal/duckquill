@@ -1,6 +1,6 @@
 {%- set rel_attributes = <rel_attributes target_blank={config.markdown?.external_links_target_blank or false} no_follow={config.markdown?.external_links_no_follow or false} no_referrer={config.markdown?.external_links_no_referrer or false} /> -%}
 
-{%- if config.extra.nav.auto_hide %}
+{%- if config.extra.nav?.auto_hide %}
 	<div id="handle"></div>
 {%- endif %}
 <header id="site-nav">
@@ -11,7 +11,7 @@
 		<ul>
 			<li id="home">
 				<a href="{{ get_url(path='/', lang=lang) }}"
-					{%- if current_url | default(value="/") | trim_end_matches(pat="/") | safe == get_url(path="/", lang=lang) | trim_end_matches(pat='/') | safe -%}
+					{%- if current_url | default(value="/") | trim_end(pat="/") | safe == get_url(path="/", lang=lang) | trim_end(pat='/') | safe -%}
 						class="active"
 					{%- endif -%}>
 					<i class="icon"></i>
@@ -19,14 +19,14 @@
 				</a>
 			</li>
 			<li class="divider"></li>
-			{%- for link in config.extra.nav.links %}
+			{%- for link in config.extra.nav?.links %}
 				{%- if link.menu and link.menu | length > 0 -%}
 					<li>
 						<details class="closable">
 							<summary>{{- <translate key={link.name} default={link.name} language_strings /> -}}</summary>
 							<ul>
 								{%- for link in link.menu -%}
-									{%- if link.url is matching('^https?://') %}
+									{%- if link.url is matching(pat='^https?://') %}
 										<li>
 											<a href="{{ link.url }}" rel="{{ rel_attributes }}" class="external">
 												{{- <translate key={link.name} default={link.name} language_strings /> -}}
@@ -35,7 +35,7 @@
 									{%- else %}
 										<li>
 											<a href="{{ get_url(path=link.url, lang=lang)}}"
-												{%- if current_url | default(value='/') | trim_end_matches(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end_matches(pat='/') | safe -%}
+												{%- if current_url | default(value='/') | trim_end(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end(pat='/') | safe -%}
 													class="active"
 												{%- endif -%}>
 												{{- <translate key={link.name} default={link.name} language_strings /> -}}
@@ -46,7 +46,7 @@
 							</ul>
 						</details>
 			 		 </li>
-				{%- elif link.url is matching('^https?://') %}
+				{%- elif link.url is matching(pat='^https?://') %}
 					<li>
 						<a href="{{ link.url }}" rel="{{ rel_attributes }}" class="external">
 							{{- <translate key={link.name} default={link.name} language_strings /> -}}
@@ -55,7 +55,7 @@
 				{%- else %}
 					<li>
 						<a href="{{ get_url(path=link.url, lang=lang)}}"
-							{%- if current_url | default(value='/') | trim_end_matches(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end_matches(pat='/') | safe -%}
+							{%- if current_url | default(value='/') | trim_end(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end(pat='/') | safe -%}
 								class="active"
 							{%- endif -%}>
 							{{- <translate key={link.name} default={link.name} language_strings /> -}}
@@ -73,7 +73,7 @@
 			{%- if config.languages | length > 0 %}
 				{%- include "partials/language_switcher.html" %}
 			{%- endif -%}
-			{%- if config.extra.default_theme and config.extra.nav.show_theme_switcher != false or config.extra.nav.show_theme_switcher %}
+			{%- if config.extra?.default_theme and config.extra.nav?.show_theme_switcher != false or config.extra.nav?.show_theme_switcher %}
 				<li id="theme-switcher">
 					<details class="closable">
 						<summary class="circle" title="{{ <translate key="theme" default="Theme" language_strings /> }}">
@@ -99,7 +99,7 @@
 					</details>
 				</li>
 			{%- endif %}
-			{%- if config.feed_filenames | length > 1 and config.extra.nav.show_feed -%}
+			{%- if config.feed_filenames | length > 1 and config.extra.nav?.show_feed -%}
 				<li id="feed">
 					<details class="closable">
 						<summary class="circle" title="{{ <translate key="feed" default="Feed" language_strings /> }}">
@@ -120,14 +120,14 @@
 						</ul>
 					</details>
 				</li>
-			{%- elif config.generate_feeds and config.extra.nav.show_feed %}
+			{%- elif config.generate_feeds and config.extra.nav?.show_feed %}
 				<li id="feed">
 					<a class="circle" href="{{ get_url(path=config.feed_filenames[0], lang=lang) }}" title="{{ <translate key="feed" default="Feed" language_strings /> }}">
 						<i class="icon"></i>
 					</a>
 				</li>
 			{%- endif %}
-			{%- if config.extra.source_url and config.extra.nav.show_repo %}
+			{%- if config.extra?.source_url and config.extra.nav?.show_repo %}
 				<li id="repo">
 					<a class="circle" href="{{ config.extra.source_url }}" title="{{ <translate key="repo" default="Repository" language_strings /> }}">
 						<i class="icon"></i>

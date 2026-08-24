@@ -1,6 +1,6 @@
 {%- set author_list = page.authors -%}
 {%- if author_list | length == 1 -%}
-	{%- set author_string = author_list.0 -%}
+	{%- set author_string = author_list[0] -%}
 {%- else -%}
 	{%- set last_author = author_list | last -%}
 	{%- set other_authors = author_list[:-1] -%}

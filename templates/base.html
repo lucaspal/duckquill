@@ -9,10 +9,10 @@
 {% include "partials/head.html" %}
 <body>
 {% block body %}
-	{%- if config.extra.nav.links %}
+	{%- if config.extra.nav?.links %}
 		{% include "partials/nav.html" %}
 	{%- endif %}
-	{%- if page.extra.toc_sidebar or section.extra.toc_sidebar -%}
+	{%- if page?.extra?.toc_sidebar or section?.extra?.toc_sidebar -%}
 		<div id="sidebar">
 			<div>
 				{%- include "partials/toc.html" -%}
@@ -21,7 +21,7 @@
 	{%- endif -%}
 	<main id="main-content">
 		{% block custom %}{% endblock custom %}
-		{%- if page.extra.go_to_top or section.extra.go_to_top -%}
+		{%- if page?.extra?.go_to_top or section?.extra?.go_to_top -%}
 			<div id="buttons-container">
 				<a id="go-to-top" href="#top" title="{{ <translate key='go_to_top' default='Go to Top' language_strings lang /> }}"><i class="icon"></i></a>
 			</div>

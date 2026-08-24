@@ -4,16 +4,16 @@
 {%- set date_format = <translate key="date_format" default="%B %d, %Y" language_strings /> -%}
 {%- set rel_attributes = <rel_attributes target_blank={config.markdown?.external_links_target_blank or false} no_follow={config.markdown?.external_links_no_follow or false} no_referrer={config.markdown?.external_links_no_referrer or false} /> -%}
 
-{%- if page.extra.toc_ordered or section.extra.toc_ordered or config.extra.toc_ordered -%}
+{%- if page?.extra?.toc_ordered or section?.extra?.toc_ordered or config.extra?.toc_ordered -%}
 	{%- set list_element = "ol" -%}
 {%- else -%}
 	{%- set list_element = "ul" -%}
 {%- endif -%}
 
 <article>
-	{%- if page.extra.banner -%}
+	{%- if page?.extra?.banner -%}
 		<div id="banner-container">
-			<img id="banner" class="full-bleed{% if page.extra.banner_pixels %} pixels{% endif %}" src="{{ current_url ~ page.extra.banner }}" {% if config.markdown.lazy_async_image %}decoding="async" loading="lazy"{% endif %} />
+			<img id="banner" class="full-bleed{% if page.extra.banner_pixels %} pixels{% endif %}" src="{{ current_url ~ page.extra.banner }}" {% if config.markdown?.lazy_async_image %}decoding="async" loading="lazy"{% endif %} />
 		</div>
 	{%- endif -%}
 
@@ -43,27 +43,27 @@
 				<small>
 					{%- if page.authors -%}
 						<span>{% include "partials/authors.html" -%}</span>
-						{%- if config.extra.show_reading_time -%}
-							<span> {{ config.extra.separator | default(value="•") }} </span>
+						{%- if config.extra?.show_reading_time -%}
+							<span> {{ config.extra?.separator | default(value="•") }} </span>
 						{%- endif -%}
 					{%- endif -%}
 
 					{%- if config.extra?.show_reading_time -%}
 						<span>{{ <translate key="minutes_read" number={page.reading_time} default="$NUMBER minute read" language_strings /> }}</span>
-						{%- if page.taxonomies -%}
-							<span> {{ config.extra.separator | default(value="•") }} </span>
+						{%- if page?.taxonomies -%}
+							<span> {{ config.extra?.separator | default(value="•") }} </span>
 						{%- endif -%}
 					{%- endif -%}
 				</small>
 			</p>
 		{%- endif -%}
 
-		{%- if page.taxonomies -%}
+		{%- if page?.taxonomies -%}
 			{%- for name, taxon in page.taxonomies %}
 				<ul class="tags">
 					<a class="tag" href="{{- get_url(path=name, lang=lang) -}}">{{ <translate key={name} default={name} language_strings /> }}:</a>
 					{%- for item in taxon -%}
-					    <li><a class="tag" href="{{ get_taxonomy_url(kind=name, name=item, lang=lang) }}">{{ item }}</a></li>
+					    <li><a class="tag" href="{{ get_taxonomy_url(kind=name, term=item, lang=lang) }}">{{ item }}</a></li>
 					{%- endfor %}
 				</ul>
 				<br />
@@ -72,7 +72,7 @@
 	</div>
 
 	<div id="buttons-container">
-		{%- if page.extra.toc and page.toc | length > 0 -%}
+		{%- if page?.extra?.toc and page.toc | length > 0 -%}
 			<details id="toc" class="closable">
 				<summary title="{{ <translate key="table_of_contents" default="Table of Contents" language_strings /> }}"><i class="icon"></i></summary>
 				<div>
@@ -98,7 +98,7 @@
 				</div>
 			</details>
 		{%- endif -%}
-		{%- if config.extra.show_backlinks and page.backlinks | length > 0 -%}
+		{%- if config.extra?.show_backlinks and page?.backlinks | length > 0 -%}
 			<details id="backlinks" class="closable">
 				<summary title="{{ <translate key="backlinks" default="Backlinks" language_strings /> }}"><i class="icon"></i></summary>
 				<div>
@@ -116,30 +116,30 @@
 			</details>
 		{%- endif -%}
 		<a id="go-to-top" href="#top" title="{{ <translate key="go_to_top" default="Go to Top" language_strings /> }}"><i class="icon"></i></a>
-		{%- if config.extra.show_share_button -%}
+		{%- if config.extra?.show_share_button -%}
 			<a id="share" href="https://shareopenly.org/share/?url={{ page.permalink }}{% if page.description %}&text={{ page.description | urlencode }}{% endif %}" rel="{{ rel_attributes }}" title="{{ <translate key="share" default="Share" language_strings /> }}"><i class="icon"></i></a>
 		{%- endif -%}
-		{%- if config.extra.issues_url -%}
+		{%- if config.extra?.issues_url -%}
 			<a id="issue" href="{{ config.extra.issues_url }}" rel="{{ rel_attributes }}" title="{{ <translate key="file_an_issue" default="File an Issue" language_strings /> }}"><i class="icon"></i></a>
 		{%- endif -%}
 	</div>
 
 	{%- include "partials/statements.html" -%}
 
-	{%- if page.extra.toc_inline -%}
+	{%- if page?.extra?.toc_inline -%}
 		{%- include "partials/toc.html" -%}
-	{%- elif config.extra.toc_inline -%}
+	{%- elif config.extra?.toc_inline -%}
 		{%- include "partials/toc.html" -%}
 	{%- endif -%}
 
 	{{ page.content | safe }}
 </article>
 
-{%- if page.extra.comments.id -%}
+{%- if page?.extra?.comments?.id -%}
 	{%- include "partials/comments.html" -%}
 {%- endif -%}
 
-{%- if page.lower or page.higher -%}
+{%- if page?.lower or page?.higher -%}
 	<hr />
 	<nav id="post-nav">
 		{%- if page.higher -%}

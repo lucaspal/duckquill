@@ -3,9 +3,9 @@
 {% block content %}
 {%- set date_format = <translate key="date_format" default="%B %d, %Y" language_strings /> -%}
 
-{%- if paginator.pages -%}
+{%- if paginator?.pages -%}
 	{%- set number_of_posts = paginator.total_pages -%}
-{%- elif section.pages -%}
+{%- elif section?.pages -%}
 	{%- set number_of_posts = section.pages | length -%}
 {%- else -%}
 	{%- set number_of_posts = 0 -%}
@@ -18,10 +18,10 @@
 {# <div class="sparkline">
 	{%- if paginator.pages -%}
 		{%- set pages = paginator.pages -%}
-	{%- elif section.pages -%}
+	{%- elif section?.pages -%}
 		{%- set pages = section.pages -%}
 	{%- else -%}
-		{%- set pages = term.pages -%}
+		{%- set pages = term?.pages -%}
 	{%- endif -%}
 
 	{%- for month, pages in pages | group_by(attribute="month") -%}
@@ -48,7 +48,7 @@
 
 {% include "partials/articles.html" %}
 
-{%- if paginator.pages -%}
+{%- if paginator?.pages -%}
 	<nav id="paginator">
 		{%- if paginator.first != current_url -%}
 			<a id="paginator-first" href="{{ paginator.first }}" title="{{ <translate key="first" default="First" language_strings /> }}">

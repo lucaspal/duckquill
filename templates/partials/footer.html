@@ -1,11 +1,11 @@
 {%- set rel_attributes = <rel_attributes target_blank={config.markdown?.external_links_target_blank or false} no_follow={config.markdown?.external_links_no_follow or false} no_referrer={config.markdown?.external_links_no_referrer or false} /> -%}
 
 <footer id="site-footer">
-	{%- if config.extra.footer.links %}
+	{%- if config.extra.footer?.links %}
 		<nav>
 			<ul>
-				{%- for link in config.extra.footer.links %}
-				{%- if link.url is matching('^https?://') %}
+				{%- for link in config.extra.footer?.links %}
+				{%- if link.url is matching(pat='^https?://') %}
 					<li>
 						<a href="{{ link.url }}" rel="{{ rel_attributes }}" class="external">
 							{{- <translate key={link.name} default={link.name} language_strings /> -}}
@@ -14,7 +14,7 @@
 				{%- else %}
 					<li>
 						<a href="{{ get_url(path=link.url, lang=lang)}}"
-							{%- if current_url | default(value='/') | trim_end_matches(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end_matches(pat='/') | safe -%}
+							{%- if current_url | default(value='/') | trim_end(pat='/') | safe == get_url(path=link.url, lang=lang) | trim_end(pat='/') | safe -%}
 								class="active"
 							{%- endif -%}>
 							{{- <translate key={link.name} default={link.name} language_strings /> -}}
@@ -26,15 +26,15 @@
 		</nav>
 	{%- endif %}
 
-	{%- if config.extra.footer.show_copyright %}
-		{%- if config.extra.footer.copyright %}
-			{{ config.extra.footer.copyright | markdown | safe }}
+	{%- if config.extra.footer?.show_copyright %}
+		{%- if config.extra.footer?.copyright %}
+			{{ config.extra.footer?.copyright | markdown | safe }}
 		{%- else %}
 			<p>&copy; {{ config.title }}, {{ now() | date(format="%Y") }}</p>
 		{%- endif %}
 	{%- endif %}
 
-	{%- if config.extra.source_url and config.extra.footer.show_source %}
+	{%- if config.extra?.source_url and config.extra.footer?.show_source %}
 		<p>
 			<a class="external" href="{{ config.extra.source_url }}" rel="{{ rel_attributes }}">
 				{{- <translate key="source" default="Website source" language_strings /> -}}
@@ -42,7 +42,7 @@
 		</p>
 	{%- endif %}
 
-	{%- if config.extra.footer.show_powered_by %}
+	{%- if config.extra.footer?.show_powered_by %}
 		<p>
 			<small>
 				{%- set zola_link = '<a class="link external" href="https://www.getzola.org" rel="' ~ rel_attributes ~ '">Zola</a>' -%}
@@ -52,9 +52,9 @@
 		</p>
 	{%- endif %}
 
-	{%- if config.extra.footer.socials %}
+	{%- if config.extra.footer?.socials %}
 		<ul id="external-links">
-			{%- for link in config.extra.footer.socials %}
+			{%- for link in config.extra.footer?.socials %}
 				<li>
 					<a href="{{ link.url | safe }}" rel="{{ rel_attributes }} me" title="{{ link.name }}">
 						<i class="icon" style='--icon: url("data:image/svg+xml,{{ link.icon }}")'></i>
