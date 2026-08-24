@@ -1,5 +1,3 @@
-{% import "macros/rel_attributes.html" as macros_rel_attributes %}
-
 {%- set language_strings = load_data(path="i18n/" ~ lang ~ '.toml', required=false) -%}
 {%- if not language_strings -%}
     {%- set language_strings = load_data(path="themes/duckquill/i18n/" ~ lang ~ ".toml", required=false) -%}

@@ -67,9 +67,9 @@ You can make navbar have more traditional look by using the `classic-nav` mod:
 
 Or you can make it sticked to top but not full-width with the `sticked-nav` mod:
 
-{% alert(note=true) %}
+{% <alert note={true}> %}
 Not compatible with the `classic-nav` mod.
-{% end %}
+{% </alert> %}
 
 ![sticked navabr](https://files.catbox.moe/bfu3p7.png)
 
