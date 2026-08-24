@@ -195,21 +195,23 @@ Available variables are:
 - `spoiler` with `solid`: Ditto, but makes the image completely hidden.
 
 ```jinja
-{% raw %}<image url="image.png" alt="This is an image" no_hover={true} />{% endraw %}
+{%- raw %}
+{{<image url="image.png" alt="This is an image" no_hover={true} />}}
+{% endraw -%}
 ```
 
 <figure>
-<image url="https://i1.theportalwiki.net/img/2/23/Ashpd_blueprint.jpg" alt="Portal Gun blueprint" no_hover={true} />
+{{<image url="https://i1.theportalwiki.net/img/2/23/Ashpd_blueprint.jpg" alt="Portal Gun blueprint" no_hover={true} />}}
 <figcaption>Image with an alt text and without zoom on hover</figcaption>
 </figure>
 
 <figure>
-<image url="https://upload.wikimedia.org/wikipedia/commons/b/b4/JPEG_example_JPG_RIP_100.jpg" url_min="https://upload.wikimedia.org/wikipedia/commons/3/38/JPEG_example_JPG_RIP_010.jpg" alt="The gravestone of J.P.G." no_hover={true} />
+{{<image url="https://upload.wikimedia.org/wikipedia/commons/b/b4/JPEG_example_JPG_RIP_100.jpg" url_min="https://upload.wikimedia.org/wikipedia/commons/3/38/JPEG_example_JPG_RIP_010.jpg" alt="The gravestone of J.P.G." no_hover={true} />}}
 <figcaption>Image with compressed version, an alt text, and without zoom on hover</figcaption>
 </figure>
 
 <figure>
-<image url="https://files.catbox.moe/lk7nee.jpg" alt="Portal Gun blueprint" spoiler={true} />
+{{<image url="https://files.catbox.moe/lk7nee.jpg" alt="Portal Gun blueprint" spoiler={true} />}}
 <figcaption>Image with an alt text, hidden behind a spoiler</figcaption>
 </figure>
 
@@ -251,16 +253,16 @@ Additionally, the following [attributes](https://developer.mozilla.org/en-US/doc
 - `playsinline`: Prevent the video from playing in fullscreen by default (depends on the browser).
 
 ```jinja
-{% raw %}<video url="video.webm" alt="This is a video" controls={true} />{% endraw %}
+{% raw %}{{<video url="video.webm" alt="This is a video" controls={true} />}}{% endraw %}
 ```
 
 <figure>
-<video url="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" alt="Red flower wakes up" controls={true} />
+{{<video url="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" alt="Red flower wakes up" controls={true} />}}
 <figcaption>WebM video example from MDN</figcaption>
 </figure>
 
 <figure>
-<video url="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/Duckling_preening_%2881313%29.webm/Duckling_preening_%2881313%29.webm.720p.vp9.webm" alt="Duckling preening" full_bleed={true} controls={true} />
+{{<video url="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0e/Duckling_preening_%2881313%29.webm/Duckling_preening_%2881313%29.webm.720p.vp9.webm" alt="Duckling preening" full_bleed={true} controls={true} />}}
 <figcaption>Duckling preening</figcaption>
 </figure>
 
@@ -269,11 +271,11 @@ Additionally, the following [attributes](https://developer.mozilla.org/en-US/doc
 Alright, this one doesn't simplify anything, it just adds a CRT-like effect around Markdown code blocks.
 
 ```jinja
-{% raw %}
+{%- raw %}
 {% <crt> %}
 -> Markdown code block <-
 {% </crt> %}
-{% endraw %}
+{% endraw -%}
 ```
 
 {% <crt> %}
@@ -315,10 +317,10 @@ Available variables are:
 - `start`: On which second video should start.
 
 ```jinja
-{% raw %}<youtube id="0Da8ZhKcNKQ" />{% endraw %}
+{% raw %}{{<youtube id="0Da8ZhKcNKQ" />}}{% endraw %}
 ```
 
-<youtube id="0Da8ZhKcNKQ" />
+{{<youtube id="0Da8ZhKcNKQ" />}}
 
 #### Vimeo
 
@@ -329,10 +331,10 @@ Available variables are:
 - `autoplay`: Whether the video should autoplay.
 
 ```jinja
-{% raw %}<vimeo id="869483483" />{% endraw %}
+{% raw %}{{<vimeo id="869483483" />}}{% endraw %}
 ```
 
-<vimeo id="869483483" />
+{{<vimeo id="869483483" />}}
 
 #### Mastodon
 
@@ -345,10 +347,10 @@ Available variables are:
 - `id`: The ID of the post, usually at the end of the URL.
 
 ```jinja
-{% raw %}<mastodon host="toot.community" user="sungsphinx" id="111789185826519979" />{% endraw %}
+{% raw %}{{<mastodon host="toot.community" user="sungsphinx" id="111789185826519979" />}}{% endraw %}
 ```
 
-<mastodon host="toot.community" user="sungsphinx" id="111789185826519979" />
+{{<mastodon host="toot.community" user="sungsphinx" id="111789185826519979" />}}
 
 ### Description List (`<dl>`)
 
