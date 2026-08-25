@@ -2,10 +2,10 @@
 {%- if not language_strings -%}
     {%- set language_strings = load_data(path="themes/duckquill/i18n/" ~ lang ~ ".toml", required=false) -%}
 {%- endif -%}
-{%- set rtl_languages = ["ar", "arc", "az", "dv", "ff", "he", "ku", "nqo", "fa", "rhg", "syc", "ur"] -%}
+{%- set rel_attributes = <rel_attributes target_blank={config.markdown?.external_links_target_blank or false} no_follow={config.markdown?.external_links_no_follow or false} no_referrer={config.markdown?.external_links_no_referrer or false} /> -%}
 
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" {% if lang in rtl_languages %}dir="rtl"{% endif %} lang="{{ lang }}" {% include "partials/default_theme.html" %}>
+<html xmlns="http://www.w3.org/1999/xhtml" dir="{{ text_direction(lang=lang) }}" lang="{{ lang }}" {% include "partials/default_theme.html" %}>
 {% include "partials/head.html" %}
 <body>
 {% block body %}
