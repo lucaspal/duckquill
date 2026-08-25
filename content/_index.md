@@ -41,9 +41,8 @@ Some of the features Duckquill has to offer:
 - Copy button for code blocks.
 - Search functionality.
 
-{% <alert tip={true}> %}
-If you use Duckquill and enjoy it, or just like my work, please consider [buying me a coffee](https://daudix.one/coffee/), it would mean the world to me ^^.
-{% </alert> %}
+> [!TIP]
+> If you use Duckquill and enjoy it, or just like my work, please consider [buying me a coffee](https://daudix.one/coffee/), it would mean the world to me ^^.
 
 ## Installation
 
@@ -60,9 +59,8 @@ Otherwise, simply clone it to your `themes` directory:
 git clone https://codeberg.org/daudix/duckquill.git themes/duckquill
 ```
 
-{% <alert important={true}> %}
-It is highly recommended to switch from the `main` branch to the latest release:
-{% </alert> %}
+> [!IMPORTANT]
+> It is highly recommended to switch from the `main` branch to the latest release:
 
 ```bash
 cd themes/duckquill
@@ -83,9 +81,8 @@ cd themes/duckquill
 git checkout tags/v6.3.0
 ```
 
-{% <alert important={true}> %}
-Check the changelog for all versions after the one you are using; there may be breaking changes that require manual involvement.
-{% </alert> %}
+> [!IMPORTANT]
+> Check the changelog for all versions after the one you are using; there may be breaking changes that require manual involvement.
 
 ## Options
 
