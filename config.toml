@@ -32,6 +32,8 @@ github_alerts = true
 [markdown.highlighting]
 light_theme = "solarized-light"
 dark_theme = "solarized-dark"
+style = "class"
+error_on_missing_language = true
 
 [search]
 # index_format = "elasticlunr_json"
